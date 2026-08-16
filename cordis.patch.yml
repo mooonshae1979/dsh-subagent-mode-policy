@@ -1,0 +1,20 @@
+# dsh-subagent-mode-policy bundle patch: mounts an independent plugin that
+# injects one systemPrompt section (`subagent-mode-policy`, order 118) carrying
+# the DeepSeek subagent mode-preference rule (Anchored Standard first) for
+# NON-AgentTeams delegation (subagent / subagent_fork / workflow members).
+#
+# It is a sibling, not a dependency, of dsh-agent-teams: each manages its own
+# scope —
+#   - dsh-agent-teams: member dispatch model & mode preference inside a team;
+#   - dsh-subagent-mode-policy: DeepSeek subagent mode preference outside a team.
+# The default order (118) just follows agent-teams' usage section (117) so the
+# two policy blocks render adjacently, but the plugin works standalone.
+#
+# Install: `dsh plugin --profile <name> add <this package>` (npm or a local path).
+- insert:
+    - id: subagent-mode-policy
+      name: dsh-subagent-mode-policy
+      config:
+        # Section order. Default 118 (right after agent-teams' 117). Override
+        # here if you want it elsewhere; independent of agent-teams presence.
+        promptSectionOrder: 118

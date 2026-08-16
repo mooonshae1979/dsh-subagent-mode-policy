@@ -1,0 +1,39 @@
+{
+  "name": "dsh-subagent-mode-policy",
+  "version": "0.1.0",
+  "description": "DeepSeek 子 agent 模式偏好策略（独立插件，非 agent-teams 场景）：subagent / subagent_fork / workflow 成员使用 DeepSeek 系列（Flash/Pro）时一律优先 Anchored Standard（继承 captain 预设、不裁剪工具）；非 DeepSeek 模型按形态选极简/PTC/标准。",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "^0.0.1-rc.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
